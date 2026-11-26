@@ -1401,9 +1401,16 @@
       }
 
       function playMusic() {
-        if (!audio.src || !audio.src.includes(CONFIG.musicUrl)) {
+        // Jika musik sudah dalam kondisi memutar (tidak paused), jangan lakukan apa-apa agar lagunya TIDAK diulang
+        if (!audio.paused) {
+          return;
+        }
+
+        // Pastikan src hanya disetel jika belum ada sumber audio
+        if (!audio.src || audio.src === "") {
           audio.src = CONFIG.musicUrl;
         }
+
         audio.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.3;
         const promise = audio.play();
         if (promise !== undefined) {
